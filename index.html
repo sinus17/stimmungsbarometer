@@ -3,215 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stimmungsbarometer - Windows 95 Edition</title>
+    <title>Stimmungsbarometer</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="desktop" id="desktop">
-        <!-- Partikel Container -->
-        <div class="particles" id="particles"></div>
+    <!-- Windows 95 Fenster -->
+    <div class="window-frame">
+        <!-- Titelleiste -->
+        <div class="title-bar">
+            <div class="title-bar-text">Stimmungsbarometer</div>
+        </div>
 
-        <!-- Hauptfenster -->
-        <div class="window" id="mainWindow">
-            <div class="title-bar">
-                <div class="title-bar-text">
-                    Stimmungsbarometer v2.0
-                </div>
-                <div class="title-bar-controls">
-                    <button aria-label="Minimieren">_</button>
-                    <button aria-label="Maximieren">□</button>
-                    <button aria-label="Schließen">×</button>
-                </div>
+        <!-- Fenster-Inhalt -->
+        <div class="window-content">
+            <!-- Fullscreen Waveform -->
+            <canvas id="waveformCanvas"></canvas>
+
+            <!-- Vertikaler Pegel links -->
+            <div class="pegel" id="pegel">
+                <div class="pegel-fill" id="pegelFill"></div>
+                <div class="pegel-peak" id="pegelPeak"></div>
             </div>
-            <div class="window-body">
-                <!-- Stimmungsanzeige -->
-                <div class="mood-display" id="moodDisplay">
-                    <div class="mood-face" id="moodFace">
-                        <div class="eyebrow left-brow" id="leftBrow"></div>
-                        <div class="eyebrow right-brow" id="rightBrow"></div>
-                        <div class="eyes">
-                            <div class="eye left" id="eyeLeft">
-                                <div class="pupil"></div>
-                            </div>
-                            <div class="eye right" id="eyeRight">
-                                <div class="pupil"></div>
-                            </div>
-                        </div>
-                        <div class="mouth" id="mouth"></div>
-                        <div class="cheek left-cheek" id="leftCheek"></div>
-                        <div class="cheek right-cheek" id="rightCheek"></div>
-                    </div>
-                    <div class="mood-text" id="moodText">Neutral</div>
-                    <div class="mood-emoji" id="moodEmoji"></div>
-                </div>
 
-                <!-- Waveform -->
-                <div class="waveform-section">
-                    <div class="section-title">Wellenform</div>
-                    <canvas id="waveformCanvas" width="460" height="60"></canvas>
-                </div>
+            <!-- Partikel -->
+            <div class="particles" id="particles"></div>
+        </div>
 
-                <!-- VU-Meter -->
-                <div class="volume-section">
-                    <div class="section-title">Lautstärke-Messung</div>
-                    <div class="vu-meter" id="vuMeter">
-                        <div class="vu-segment" data-index="0"></div>
-                        <div class="vu-segment" data-index="1"></div>
-                        <div class="vu-segment" data-index="2"></div>
-                        <div class="vu-segment" data-index="3"></div>
-                        <div class="vu-segment" data-index="4"></div>
-                        <div class="vu-segment" data-index="5"></div>
-                        <div class="vu-segment" data-index="6"></div>
-                        <div class="vu-segment" data-index="7"></div>
-                        <div class="vu-segment" data-index="8"></div>
-                        <div class="vu-segment" data-index="9"></div>
-                        <div class="vu-segment" data-index="10"></div>
-                        <div class="vu-segment" data-index="11"></div>
-                        <div class="vu-segment" data-index="12"></div>
-                        <div class="vu-segment" data-index="13"></div>
-                        <div class="vu-segment" data-index="14"></div>
-                        <div class="vu-segment" data-index="15"></div>
-                        <div class="vu-segment" data-index="16"></div>
-                        <div class="vu-segment" data-index="17"></div>
-                        <div class="vu-segment" data-index="18"></div>
-                        <div class="vu-segment" data-index="19"></div>
-                    </div>
-                    <div class="volume-info">
-                        <span class="volume-text" id="volumeText">0%</span>
-                        <span class="peak-text" id="peakText">Peak: 0%</span>
-                    </div>
-                </div>
+        <!-- Button-Leiste unten -->
+        <div class="button-footer">
+            <button class="footer-btn" id="startBtn">&#9654; Messung starten</button>
+            <button class="footer-btn" id="stopBtn" disabled>&#9632; Messung stoppen</button>
+            <button class="footer-btn" id="settingsBtn">&#9881; Einstellungen</button>
+        </div>
+    </div>
 
-                <!-- Sound Trigger Anzeige -->
-                <div class="trigger-section" id="triggerSection">
-                    <div class="section-title">Sound-Trigger: <span id="triggerTypeName">Klatschen</span></div>
-                    <div class="trigger-status">
-                        <div class="trigger-indicator" id="triggerIndicator"></div>
-                        <span id="triggerStatusText">Wartet auf Sound...</span>
+    <!-- Statistik-Overlay -->
+    <div class="stats-overlay" id="statsOverlay" style="display:none;">
+        <div class="stats-window">
+            <div class="stats-titlebar">
+                <span>Messungs-Statistik</span>
+                <button class="stats-close" id="statsClose">×</button>
+            </div>
+            <div class="stats-body">
+                <div class="stats-mood" id="statsMood">Moderate Stimmung</div>
+                <div class="stats-values">
+                    <div class="stat-item">
+                        <span class="stat-label">Minimum:</span>
+                        <span class="stat-value" id="statsMin">0 dB</span>
                     </div>
-                    <div class="trigger-freq-display">
-                        <span id="triggerFreqInfo">Erkennung: Breitband-Impuls (Klatschen)</span>
+                    <div class="stat-item">
+                        <span class="stat-label">Maximum:</span>
+                        <span class="stat-value" id="statsMax">0 dB</span>
                     </div>
-                </div>
-
-                <!-- History Balken -->
-                <div class="history-section">
-                    <div class="section-title">Verlauf</div>
-                    <div class="history-bars" id="historyBars"></div>
-                </div>
-
-                <!-- Steuerung -->
-                <div class="controls">
-                    <button class="btn" id="startBtn">&#9654; Start</button>
-                    <button class="btn" id="stopBtn" disabled>&#9632; Stop</button>
-                    <button class="btn" id="calibrateBtn">Kalibrieren</button>
-                </div>
-
-                <!-- Status -->
-                <div class="status-bar">
-                    <div class="status-section">
-                        <span id="statusText">Bereit</span>
-                    </div>
-                    <div class="status-section">
-                        <span id="timeText">00:00:00</span>
-                    </div>
-                    <div class="status-section">
-                        <span id="sensitivityDisplay">Sens: 8</span>
+                    <div class="stat-item">
+                        <span class="stat-label">Durchschnitt:</span>
+                        <span class="stat-value" id="statsAvg">0 dB</span>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Einstellungen Fenster -->
-        <div class="window" id="settingsWindow" style="display: none;">
-            <div class="title-bar">
-                <div class="title-bar-text">
-                    Einstellungen
-                </div>
-                <div class="title-bar-controls">
-                    <button aria-label="Schließen">×</button>
-                </div>
+    <!-- Einstellungen Fenster -->
+    <div class="settings-overlay" id="settingsOverlay" style="display:none;">
+        <div class="settings-window">
+            <div class="settings-titlebar">
+                <span>Einstellungen</span>
+                <button class="settings-close" id="settingsClose">×</button>
             </div>
-            <div class="window-body">
+            <div class="settings-body">
                 <div class="settings-group">
-                    <label>Empfindlichkeit:</label>
-                    <input type="range" id="sensitivitySlider" min="1" max="20" value="8">
-                    <span id="sensitivityValue">8</span>
+                    <label>Empfindlichkeit (1 = normales Reden, 10 = sehr laut):</label>
+                    <input type="range" id="sensitivitySlider" min="1" max="10" value="5">
+                    <span id="sensitivityValue">5</span>
                 </div>
-                <div class="settings-group">
-                    <label>Glättung (0=sofort, 1=langsam):</label>
-                    <input type="range" id="smoothingSlider" min="0" max="95" value="50">
-                    <span id="smoothingValue">0.50</span>
-                </div>
-                <div class="settings-group">
-                    <label>Schwellenwerte (%):</label>
-                    <div class="threshold-inputs">
-                        <div class="threshold-item">
-                            <span>Ruhig</span>
-                            <input type="number" id="calmThreshold" value="15">
-                        </div>
-                        <div class="threshold-item">
-                            <span>Normal</span>
-                            <input type="number" id="normalThreshold" value="35">
-                        </div>
-                        <div class="threshold-item">
-                            <span>Aufgeregt</span>
-                            <input type="number" id="excitedThreshold" value="60">
-                        </div>
-                    </div>
-                </div>
-                <div class="settings-group">
-                    <label>Sound-Trigger:</label>
-                    <div class="trigger-config">
-                        <select id="triggerPreset">
-                            <option value="clap">Klatschen (Breitband-Impuls)</option>
-                            <option value="whistle">Pfeifen (1000-3000 Hz)</option>
-                            <option value="bass">Tiefer Bass (50-200 Hz)</option>
-                            <option value="highpitch">Hoher Ton (3000-8000 Hz)</option>
-                            <option value="voice">Stimme/Schrei (300-3000 Hz)</option>
-                            <option value="custom">Benutzerdefiniert...</option>
-                            <option value="off">Aus</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="settings-group" id="customFreqGroup" style="display:none;">
-                    <label>Benutzerdefinierter Frequenzbereich:</label>
-                    <div class="threshold-inputs">
-                        <div class="threshold-item">
-                            <span>Min Hz</span>
-                            <input type="number" id="customFreqMin" value="500" min="20" max="20000">
-                        </div>
-                        <div class="threshold-item">
-                            <span>Max Hz</span>
-                            <input type="number" id="customFreqMax" value="2000" min="20" max="20000">
-                        </div>
-                    </div>
-                </div>
-                <div class="settings-group">
-                    <label>Trigger-Empfindlichkeit:</label>
-                    <input type="range" id="triggerSensitivity" min="1" max="20" value="8">
-                    <span id="triggerSensValue">8</span>
-                </div>
-                <div class="settings-group">
-                    <label>Trigger-Dauer (ms):</label>
-                    <input type="number" id="triggerDuration" value="1500" min="200" max="5000" step="100">
-                </div>
-            </div>
-        </div>
-
-        <!-- Taskbar -->
-        <div class="taskbar">
-            <button class="start-button" id="startMenuBtn">
-                <span class="start-flag">&#9776;</span> Start
-            </button>
-            <div class="taskbar-items">
-                <button class="taskbar-item active" id="mainTaskbar">
-                    Stimmungsbarometer
-                </button>
-            </div>
-            <div class="system-tray">
-                <span class="tray-icon" id="micIcon">&#127908;</span>
-                <span id="systemTime">12:00</span>
             </div>
         </div>
     </div>
